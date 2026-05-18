@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "writingExperience": { "type": "string" },
+        "isAdmin": { "type": "boolean" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Weekly writing challenge track",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "title"]
+    },
+    "Prompt": {
+      "title": "Prompt",
+      "description": "Daily writing prompt for a challenge",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "challengeId": { "type": "string" },
+        "day": { "type": "number" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "challengeId", "text"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "A user's response to a prompt",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "promptId": { "type": "string" },
+        "challengeId": { "type": "string" },
+        "content": { "type": "string" },
+        "isVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "promptId", "content"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Feedback on a submission",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "submissionId": { "type": "string" },
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "submissionId", "userId", "text"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Direct message between users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "receiverId", "text"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Community meetup or workshop",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["meetup", "workshop"] }
+      },
+      "required": ["id", "title", "date", "type"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/challenges/{challengeId}": {
+      "schema": "Challenge",
+      "description": "Active writing tracks"
+    },
+    "/challenges/{challengeId}/prompts/{promptId}": {
+      "schema": "Prompt",
+      "description": "Prompts for a specific challenge"
+    },
+    "/submissions/{submissionId}": {
+      "schema": "Submission",
+      "description": "Writing submissions"
+    },
+    "/submissions/{submissionId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on submissions"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Direct messages"
+    },
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Calendar events"
+    }
+  }
+}

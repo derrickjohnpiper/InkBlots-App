@@ -1,0 +1,6 @@
+{
+  "name": "InkBlots",
+  "description": "A supportive community for writers to build daily habits and share their soul through words, powered by EchoInk.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
